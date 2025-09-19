@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SeLoTengo - Plataforma de Empleos</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <div class="logo">
+                    <i class="fas fa-briefcase"></i>
+                    <span>SeLoTengo</span>
+                </div>
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Buscar empleos, servicios o personas...">
+                </div>
+            </div>
+            <div class="nav-right">
+                <div class="nav-links" id="nav-links">
+                    <a href="#" class="nav-link active" data-page="feed">
+                        <i class="fas fa-home"></i>
+                        <span>Inicio</span>
+                    </a>
+                    <a href="#" class="nav-link" data-page="jobs">
+                        <i class="fas fa-briefcase"></i>
+                        <span>Empleos</span>
+                    </a>
+                    <a href="#" class="nav-link" data-page="messages">
+                        <i class="fas fa-envelope"></i>
+                        <span>Mensajes</span>
+                        <span class="notification-badge" id="messages-badge" style="display: none;">0</span>
+                    </a>
+                    <a href="#" class="nav-link" data-page="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span>Notificaciones</span>
+                        <span class="notification-badge" id="notifications-badge" style="display: none;">0</span>
+                    </a>
+                    <a href="#" class="nav-link" data-page="profile">
+                        <i class="fas fa-user"></i>
+                        <span>Perfil</span>
+                    </a>
+                </div>
+                <div class="user-menu">
+                    <div class="user-avatar" id="user-avatar">
+                        <img src="https://via.placeholder.com/40" alt="Avatar" id="avatar-img">
+                    </div>
+                    <div class="dropdown-menu" id="dropdown-menu">
+                        <a href="#" data-action="profile">Mi Perfil</a>
+                        <a href="#" data-action="settings">Configuración</a>
+                        <hr>
+                        <a href="#" data-action="logout">Cerrar Sesión</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- Login/Register Page -->
+        <div class="page" id="auth-page">
+            <div class="auth-container">
+                <div class="auth-header">
+                    <div class="logo-large">
+                        <i class="fas fa-briefcase"></i>
+                        <h1>SeLoTengo</h1>
+                        <p>Conecta con oportunidades laborales</p>
+                    </div>
+                </div>
+
+                <!-- Login Form -->
+                <div class="auth-form" id="login-form">
+                    <h2>Iniciar Sesión</h2>
+                    <form id="login-form-element">
+                        <div class="form-group">
+                            <input type="email" id="login-email" placeholder="Correo electrónico" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="password" id="login-password" placeholder="Contraseña" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Iniciar Sesión</button>
+                    </form>
+                    <div class="auth-switch">
+                        <p>¿No tienes cuenta? <a href="#" id="show-register">Regístrate</a></p>
+                    </div>
+                </div>
+
+                <!-- Register Form -->
+                <div class="auth-form hidden" id="register-form">
+                    <h2>Crear Cuenta</h2>
+                    <div class="role-selector">
+                        <button type="button" class="role-btn active" data-role="1">
+                            <i class="fas fa-user"></i>
+                            <span>Trabajador</span>
+                            <small>Busco empleo</small>
+                        </button>
+                        <button type="button" class="role-btn" data-role="2">
+                            <i class="fas fa-building"></i>
+                            <span>Empresa</span>
+                            <small>Ofrezco empleos</small>
+                        </button>
+                        <button type="button" class="role-btn" data-role="3">
+                            <i class="fas fa-users"></i>
+                            <span>Ambos</span>
+                            <small>Busco y ofrezco</small>
+                        </button>
+                    </div>
+                    <form id="register-form-element">
+                        <div class="form-group">
+                            <input type="text" id="register-name" placeholder="Nombre completo" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="register-email" placeholder="Correo electrónico" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="password" id="register-password" placeholder="Contraseña (mín. 6 caracteres)" required>
+                        </div>
+                        <input type="hidden" id="register-role" value="1">
+                        <button type="submit" class="btn-primary">Crear Cuenta</button>
+                    </form>
+                    <div class="auth-switch">
+                        <p>¿Ya tienes cuenta? <a href="#" id="show-login">Inicia sesión</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feed Page -->
+        <div class="page hidden" id="feed-page">
+            <div class="feed-container">
+                <div class="sidebar-left">
+                    <div class="profile-card">
+                        <div class="profile-header">
+                            <img src="https://via.placeholder.com/80" alt="Profile" id="sidebar-avatar">
+                            <div class="profile-info">
+                                <h3 id="sidebar-name">Usuario</h3>
+                                <p id="sidebar-role">Trabajador</p>
+                            </div>
+                        </div>
+                        <div class="profile-stats">
+                            <div class="stat">
+                                <span class="stat-number" id="profile-rating">4.5</span>
+                                <span class="stat-label">Rating</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number" id="profile-applications">12</span>
+                                <span class="stat-label">Postulaciones</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="quick-actions">
+                        <h4>Acciones Rápidas</h4>
+                        <a href="#" class="action-link" data-action="create-post">
+                            <i class="fas fa-plus"></i>
+                            Crear Publicación
+                        </a>
+                        <a href="#" class="action-link" data-action="view-history">
+                            <i class="fas fa-history"></i>
+                            Ver Historial
+                        </a>
+                    </div>
+                </div>
+
+                <div class="main-feed">
+                    <div class="create-post-card">
+                        <div class="post-input">
+                            <img src="https://via.placeholder.com/40" alt="Avatar">
+                            <input type="text" placeholder="¿Qué servicio ofreces o qué trabajo buscas?" id="post-input">
+                        </div>
+                        <div class="post-actions">
+                            <button class="post-action-btn" data-type="servicio">
+                                <i class="fas fa-tools"></i>
+                                Ofrecer Servicio
+                            </button>
+                            <button class="post-action-btn" data-type="vacante">
+                                <i class="fas fa-briefcase"></i>
+                                Publicar Vacante
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="posts-container" id="posts-container">
+                        <!-- Posts will be loaded here -->
+                    </div>
+                </div>
+
+                <div class="sidebar-right">
+                    <div class="suggestions-card">
+                        <h4>Personas que podrían interesarte</h4>
+                        <div class="suggestions-list" id="suggestions-list">
+                            <!-- Suggestions will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Messages Page -->
+        <div class="page hidden" id="messages-page">
+            <div class="messages-container">
+                <div class="conversations-sidebar">
+                    <div class="conversations-header">
+                        <h3>Conversaciones</h3>
+                        <button class="btn-primary" id="new-conversation-btn">
+                            <i class="fas fa-plus"></i>
+                            Nueva
+                        </button>
+                    </div>
+                    <div class="conversations-list" id="conversations-list">
+                        <!-- Conversations will be loaded here -->
+                    </div>
+                </div>
+                <div class="chat-area">
+                    <div class="chat-placeholder" id="chat-placeholder">
+                        <i class="fas fa-comments"></i>
+                        <h3>Selecciona una conversación</h3>
+                        <p>Elige una conversación de la lista para comenzar a chatear</p>
+                    </div>
+                    <div class="active-chat hidden" id="active-chat">
+                        <div class="chat-header">
+                            <div class="chat-user-info">
+                                <img src="https://via.placeholder.com/40" alt="Avatar" id="chat-user-avatar">
+                                <div>
+                                    <h4 id="chat-user-name">Usuario</h4>
+                                    <span class="chat-status" id="chat-user-status">En línea</span>
+                                </div>
+                            </div>
+                            <button class="chat-close-btn" id="chat-close-btn">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="chat-messages" id="chat-messages">
+                            <!-- Messages will be loaded here -->
+                        </div>
+                        <div class="chat-input-area">
+                            <div class="chat-input-container">
+                                <input type="text" id="chat-input" placeholder="Escribe un mensaje...">
+                                <button id="send-message-btn">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notifications Page -->
+        <div class="page hidden" id="notifications-page">
+            <div class="notifications-container">
+                <div class="notifications-header">
+                    <h2>Notificaciones</h2>
+                    <button class="btn-secondary" id="mark-all-read">
+                        <i class="fas fa-check-double"></i>
+                        Marcar todas como leídas
+                    </button>
+                </div>
+                <div class="notifications-list" id="notifications-list">
+                    <!-- Notifications will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Page -->
+        <div class="page hidden" id="profile-page">
+            <div class="profile-container">
+                <div class="profile-header-section">
+                    <div class="profile-cover">
+                        <div class="profile-main-info">
+                            <div class="profile-avatar-large">
+                                <img src="https://via.placeholder.com/150" alt="Profile" id="profile-avatar-large">
+                                <button class="edit-avatar-btn" id="edit-avatar-btn">
+                                    <i class="fas fa-camera"></i>
+                                </button>
+                            </div>
+                            <div class="profile-details">
+                                <h1 id="profile-name">Nombre del Usuario</h1>
+                                <p id="profile-bio">Biografía del usuario...</p>
+                                <div class="profile-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span id="profile-location-text">Ciudad, País</span>
+                                </div>
+                                <div class="profile-rating-display">
+                                    <div class="stars" id="profile-stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                    </div>
+                                    <span id="profile-rating-text">4.5 (23 reseñas)</span>
+                                </div>
+                            </div>
+                            <div class="profile-actions">
+                                <button class="btn-secondary" id="edit-profile-btn">
+                                    <i class="fas fa-edit"></i>
+                                    Editar Perfil
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-content">
+                    <div class="profile-tabs">
+                        <button class="tab-btn active" data-tab="about">Acerca de</button>
+                        <button class="tab-btn" data-tab="history">Historial</button>
+                        <button class="tab-btn" data-tab="ratings">Calificaciones</button>
+                    </div>
+
+                    <div class="tab-content active" id="about-tab">
+                        <div class="about-section">
+                            <h3>Información Personal</h3>
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <strong>Disponibilidad:</strong>
+                                    <span id="profile-availability">Inmediata</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Habilidades:</strong>
+                                    <div class="skills-list" id="profile-skills">
+                                        <!-- Skills will be loaded here -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="history-tab">
+                        <div class="history-section">
+                            <h3>Historial de Actividad</h3>
+                            <div class="history-tabs">
+                                <button class="history-tab-btn active" data-history-tab="applications">Postulaciones</button>
+                                <button class="history-tab-btn" data-history-tab="contracts">Contratos</button>
+                            </div>
+                            <div class="history-tab-content active" id="applications-history">
+                                <div class="history-list" id="applications-list">
+                                    <!-- Applications history will be loaded here -->
+                                </div>
+                            </div>
+                            <div class="history-tab-content" id="contracts-history">
+                                <div class="history-list" id="contracts-list">
+                                    <!-- Contracts history will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="ratings-tab">
+                        <div class="ratings-section">
+                            <h3>Calificaciones y Reseñas</h3>
+                            <div class="ratings-list" id="ratings-list">
+                                <!-- Ratings will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <div class="modal" id="edit-profile-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Editar Perfil</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="edit-profile-form">
+                    <div class="form-group">
+                        <label>Biografía</label>
+                        <textarea id="edit-bio" placeholder="Cuéntanos sobre ti..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Ubicación</label>
+                        <input type="text" id="edit-location" placeholder="Ciudad, País">
+                    </div>
+                    <div class="form-group">
+                        <label>Disponibilidad</label>
+                        <select id="edit-availability">
+                            <option value="inmediata">Inmediata</option>
+                            <option value="fines_semana">Fines de semana</option>
+                            <option value="medio_tiempo">Medio tiempo</option>
+                            <option value="tiempo_completo">Tiempo completo</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Habilidades (separadas por comas)</label>
+                        <input type="text" id="edit-skills" placeholder="Ej: Carpintería, Electricidad, Plomería">
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn-secondary" id="cancel-edit">Cancelar</button>
+                        <button type="submit" class="btn-primary">Guardar Cambios</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="create-post-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Crear Publicación</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="create-post-form">
+                    <div class="form-group">
+                        <label>Tipo de Publicación</label>
+                        <select id="post-type" required>
+                            <option value="">Seleccionar tipo</option>
+                            <option value="servicio">Ofrecer Servicio</option>
+                            <option value="vacante">Publicar Vacante</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Título</label>
+                        <input type="text" id="post-title" placeholder="Título de la publicación" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Descripción</label>
+                        <textarea id="post-description" placeholder="Describe el servicio o vacante..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Ubicación</label>
+                        <input type="text" id="post-location" placeholder="Ciudad, País">
+                    </div>
+                    <div class="form-group" id="salary-group" style="display: none;">
+                        <label>Salario</label>
+                        <input type="number" id="post-salary" placeholder="Salario ofrecido">
+                    </div>
+                    <div class="form-group">
+                        <label>Categoría</label>
+                        <select id="post-category">
+                            <option value="">Seleccionar categoría</option>
+                            <option value="construccion">Construcción</option>
+                            <option value="limpieza">Limpieza</option>
+                            <option value="jardineria">Jardinería</option>
+                            <option value="electricidad">Electricidad</option>
+                            <option value="plomeria">Plomería</option>
+                            <option value="tecnologia">Tecnología</option>
+                            <option value="otros">Otros</option>
+                        </select>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn-secondary" id="cancel-post">Cancelar</button>
+                        <button type="submit" class="btn-primary">Publicar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <span class="toast-message"></span>
+            <button class="toast-close">&times;</button>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
